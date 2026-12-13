@@ -8,27 +8,59 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+    }
+    .lang-btn {
+      padding: 5px 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+    .lang-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+  </style>
 </head>
 <body>
 
   <!-- Top Announcement Bar khas MagangHub -->
   <div class="announcement-bar">
-    <span><i class="fa-solid fa-bullhorn"></i> Portofolio Digital Resmi &bull; Data Analyst & Machine Learning Practitioner</span>
+    <span id="announcementText"><i class="fa-solid fa-bullhorn"></i> Portofolio Digital Resmi &bull; Data Analyst &amp; Machine Learning Practitioner</span>
   </div>
 
   <!-- Header / Navbar Clean -->
   <header class="navbar">
     <div class="nav-container">
       <div class="logo">
-        <span class="logo-main">Portofolio</span><span class="logo-sub"></span>
+        <span class="logo-main" id="logoMain">Portofolio</span><span class="logo-sub"></span>
       </div>
       <nav class="nav-menu">
-        <a href="#about">Profil & Pendidikan</a>
-        <a href="#projects">Proyek & Pengalaman</a>
-        <a href="#certificates">Sertifikat</a>
-        <a href="#contact">Kontak</a>
+        <a href="#about" data-i18n="navAbout">Profil &amp; Pendidikan</a>
+        <a href="#projects" data-i18n="navProjects">Proyek &amp; Pengalaman</a>
+        <a href="#certificates" data-i18n="navCerts">Sertifikat</a>
+        <a href="#contact" data-i18n="navContact">Kontak</a>
       </nav>
       <div class="nav-user">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+        </div>
         <img src="4x6new.jpg" alt="User Profile" class="avatar-small">
         <span class="user-name">Farhan Fadhillah</span>
       </div>
@@ -44,14 +76,14 @@
       <div class="profile-info">
         <h1>FARHAN FADHILLAH</h1>
         <p class="profile-email"><i class="fa-solid fa-envelope"></i> farhanfarhan6513@gmail.com</p>
-        <p class="profile-location"><i class="fa-solid fa-location-dot"></i> Karawang, Jawa Barat, Indonesia</p>
+        <p class="profile-location"><i class="fa-solid fa-location-dot"></i> <span id="heroLocation">Karawang, Jawa Barat, Indonesia</span></p>
       </div>
       <div class="profile-action">
-        <a href="https://www.linkedin.com/in/farhan-fadhillah-bbb202268?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="btn-edit btn-linkedin">
+        <a href="https://www.linkedin.com/in/farhan-fadhillah-bbb202268?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="btn-edit btn-linkedin">
           <i class="fa-brands fa-linkedin"></i> LinkedIn
         </a>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=farhanfarhan6513@gmail.com" target="_blank" class="btn-edit">
-          <i class="fa-solid fa-paper-plane"></i> Hubungi Saya
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=farhanfarhan6513@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-edit">
+          <i class="fa-solid fa-paper-plane"></i> <span id="btnContactHero">Hubungi Saya</span>
         </a>
       </div>
     </div>
@@ -60,10 +92,10 @@
   <!-- Sub Navigation Tabs -->
   <div class="sub-nav-tabs">
     <div class="tabs-container">
-      <a href="#about" class="tab-item"><i class="fa-regular fa-id-card"></i> Profil & Pendidikan</a>
-      <a href="#projects" class="tab-item"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Proyek & Kegiatan</a>
-      <a href="#certificates" class="tab-item"><i class="fa-solid fa-certificate"></i> Sertifikat & Lisensi</a>
-      <a href="#contact" class="tab-item"><i class="fa-regular fa-comment"></i> Kontak</a>
+      <a href="#about" class="tab-item"><i class="fa-regular fa-id-card"></i> <span data-i18n="navAbout">Profil &amp; Pendidikan</span></a>
+      <a href="#projects" class="tab-item"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="tabProjects">Riwayat Proyek &amp; Kegiatan</span></a>
+      <a href="#certificates" class="tab-item"><i class="fa-solid fa-certificate"></i> <span data-i18n="tabCerts">Sertifikat &amp; Lisensi</span></a>
+      <a href="#contact" class="tab-item"><i class="fa-regular fa-comment"></i> <span data-i18n="navContact">Kontak</span></a>
     </div>
   </div>
 
@@ -76,11 +108,11 @@
       <!-- Box Profil Ringkas -->
       <div class="info-card-box">
         <div class="box-header">
-          <h3><i class="fa-solid fa-user-gear"></i> Profil Ringkas</h3>
+          <h3><i class="fa-solid fa-user-gear"></i> <span id="aboutTitle">Profil Ringkas</span></h3>
         </div>
         <div class="box-body">
-          <p class="bio-text">
-            Saya Farhan Fadhillah seorang lulusan Teknik Informatika dari Universitas Buana Perjuangan Karawang dengan fokus pada analisis data, pemodelan Machine Learning, dan Computer Vision. Portofolio web ini merangkum perjalanan akademik, keterlibatan aktif dalam komunitas belajar (Techno Club), pengalaman operasional & administrasi di PT Toyota Motor Manufacturing Indonesia, serta berbagai riset berbasis data yang telah saya selesaikan—seperti analisis beban kerja, visualisasi interaktif Power BI, hingga deteksi objek berbasis Deep Learning.
+          <p class="bio-text" id="bioText">
+            Saya Farhan Fadhillah seorang lulusan Teknik Informatika dari Universitas Buana Perjuangan Karawang dengan fokus pada analisis data, pemodelan Machine Learning, dan Computer Vision. Portofolio web ini merangkum perjalanan akademik, keterlibatan aktif dalam komunitas belajar (Techno Club), pengalaman operasional &amp; administrasi di PT Toyota Motor Manufacturing Indonesia, serta berbagai riset berbasis data yang telah saya selesaikan—seperti analisis beban kerja, visualisasi interaktif Power BI, hingga deteksi objek berbasis Deep Learning.
           </p>
         </div>
       </div>
@@ -88,7 +120,7 @@
       <!-- Box Riwayat Pendidikan -->
       <div class="info-card-box">
         <div class="box-header">
-          <h3><i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan</h3>
+          <h3><i class="fa-solid fa-graduation-cap"></i> <span id="eduTitle">Riwayat Pendidikan</span></h3>
         </div>
         <div class="box-body">
           <div class="timeline-list">
@@ -99,11 +131,11 @@
                 <i class="fa-solid fa-building-columns"></i>
               </div>
               <div class="timeline-content">
-                <span class="edu-level">S1 / Lulusan Sarjana</span>
-                <h4>Universitas Buana Perjuangan Karawang</h4>
-                <p class="edu-detail">Teknik Informatika / Ilmu Komputer</p>
+                <span class="edu-level" id="edu1Level">S1 / Lulusan Sarjana</span>
+                <h4 id="edu1School">Universitas Buana Perjuangan Karawang</h4>
+                <p class="edu-detail" id="edu1Major">Teknik Informatika / Ilmu Komputer</p>
                 <div class="gpa-badge">
-                  <i class="fa-solid fa-star"></i> IPK: <strong>3.70 / 4.00</strong>
+                  <i class="fa-solid fa-star"></i> <span id="edu1Gpa">IPK: <strong>3.70 / 4.00</strong></span>
                 </div>
               </div>
             </div>
@@ -114,9 +146,9 @@
                 <i class="fa-solid fa-school"></i>
               </div>
               <div class="timeline-content">
-                <span class="edu-level">Sekolah Menengah Kejuruan</span>
-                <h4>SMK Nahdlatul Ulama Attarbiyyah</h4>
-                <p class="edu-detail">Teknik Komputer Jaringan / Kejuruan</p>
+                <span class="edu-level" id="edu2Level">Sekolah Menengah Kejuruan</span>
+                <h4 id="edu2School">SMK Nahdlatul Ulama Attarbiyyah</h4>
+                <p class="edu-detail" id="edu2Major">Teknik Komputer Jaringan / Kejuruan</p>
               </div>
             </div>
 
@@ -129,8 +161,8 @@
     <!-- Section 2: Proyek & Pengalaman -->
     <section id="projects" class="projects-section">
       <div class="section-title-box">
-        <h2><i class="fa-solid fa-list-check"></i> Proyek & Pengalaman Kegiatan <span>(8 item)</span></h2>
-        <p>Berikut adalah daftar proyek, penelitian, dan pengalaman kerja yang pernah saya selesaikan.</p>
+        <h2><i class="fa-solid fa-list-check"></i> <span id="projectsTitle">Proyek &amp; Pengalaman Kegiatan</span> <span id="projectsCount">(10 item)</span></h2>
+        <p id="projectsSubtitle">Berikut adalah daftar proyek, penelitian, dan pengalaman kerja yang pernah saya selesaikan.</p>
       </div>
 
       <div class="projects-list">
@@ -141,7 +173,7 @@
             <img src="Pelatihan_Power_BI_Toyota.jpeg" alt="Foto Proyek 1">
           </div>
           <div class="card-content">
-            <div class="card-badge">PENGALAMAN MAGANG</div>
+            <div class="card-badge" data-badge="internship">PENGALAMAN MAGANG</div>
             <h3>PELATIHAN DAN PENGEMBANGAN DASHBOARD ANALISIS DATA DI PT TOYOTA MOTOR MANUFACTURING INDONESIA</h3>
             <p>Mengolah dan memvisualisasikan data operasional menjadi dashboard interaktif untuk membantu pengambilan keputusan berbasis data secara efisien.</p>
             <div class="tech-tags">
@@ -159,7 +191,7 @@
             <img src="Carbon_Neutral.jpeg" alt="Foto Proyek 2">
           </div>
           <div class="card-content">
-            <div class="card-badge">PENGALAMAN MAGANG</div>
+            <div class="card-badge" data-badge="internship">PENGALAMAN MAGANG</div>
             <h3>PELATIHAN CARBON NEUTRAL Di PT TOYOTA MOTOR MANUFACTURING INDONESIA</h3>
             <p>Pemahaman mengenai konsep netralitas karbon, pengurangan emisi gas rumah kaca, serta penerapan prinsip keberlanjutan lingkungan pada operasional industri modern.</p>
             <div class="tech-tags">
@@ -176,7 +208,7 @@
             <img src="ProgramAdministrator.jpeg" alt="Administrasi & Operasional">
           </div>
           <div class="card-content">
-            <div class="card-badge">PENGALAMAN MAGANG</div>
+            <div class="card-badge" data-badge="internship">PENGALAMAN MAGANG</div>
             <h3>PROGRAM ADMINISTRATOR DI PT TOYOTA MOTOR MANUFACTURING INDONESIA</h3>
             <p>Mengelola administrasi pencatatan training carbon neutral di Toyota Learning Center, dokumentasi alur kerja operasional, memastikan kelancaran alur Training Carbon Neutral, serta visualisasi data training menggunakan power bi.</p>
             <div class="tech-tags">
@@ -194,7 +226,7 @@
             <img src="burnoutkerja.jpeg" alt="Machine Learning">
           </div>
           <div class="card-content">
-            <div class="card-badge highlight-badge">PENELITIAN MACHINE LEARNING</div>
+            <div class="card-badge highlight-badge" data-badge="ml">PENELITIAN MACHINE LEARNING</div>
             <h3>PREDIKSI KELELAHAN KERJA/BURNOUT MENGGUNAKAN RANDOM FOREST</h3>
             <p>Prediksi Kelelahan Kerja Menggunakan Random Forest Berdasarkan Beban Kerja, Kelelahan, Jabatan</p>
             <div class="tech-tags">
@@ -211,7 +243,7 @@
             <img src="DataCovid.png" alt="Covid">
           </div>
           <div class="card-content">
-            <div class="card-badge">PENELITIAN POWER BI</div>
+            <div class="card-badge" data-badge="powerbi">PENELITIAN POWER BI</div>
             <h3>VISUALISASI ANGKA KEMATIAN COVID 19 MENGGUNAKAN POWER BI</h3>
             <p>Visualisasi Data Covid 19 berdasarkan kasus baru oleh tanggal, kasus baru dan kematian baru oleh tahun, serta pemetaan wilayah yang terkena covid 19</p>
             <div class="tech-tags">
@@ -228,7 +260,7 @@
             <img src="Guna_Handphone.jpeg" alt="Deep Learning">
           </div>
           <div class="card-content">
-            <div class="card-badge highlight-badge">PENELITIAN COMPUTER VISION DAN DEEP LEARNING</div>
+            <div class="card-badge highlight-badge" data-badge="cv">PENELITIAN COMPUTER VISION DAN DEEP LEARNING</div>
             <h3>DETEKSI PENGGUNAAN HANDPHONE PADA PEJALAN KAKI MENGGUNAKAN FASTER R-CNN</h3>
             <p>Membangun Sistem Deteksi Penggunaan Handphone Pada Pejalan Kaki Menggunakan Faster R-CNN Guna Untuk Keselamatan Pejalan Kaki Supaya Tidak Terdistraksi Handphone Saat Berjalan</p>
             <div class="tech-tags">
@@ -245,7 +277,7 @@
             <img src="Minyak.png" alt="Random Forest">
           </div>
           <div class="card-content">
-            <div class="card-badge highlight-badge">PENELITIAN MACHINE LEARNING</div>
+            <div class="card-badge highlight-badge" data-badge="ml">PENELITIAN MACHINE LEARNING</div>
             <h3>SIMULASI MACHINE LEARNING PREDIKSI HARGA MINYAK DAN GPR</h3>
             <p>Pemodelan Random Forest untuk memprediksi fluktuasi harga minyak dunia berdasarkan analisis Geopolitical Risk Index (GPR) dan simulasi ketegangan antar negara</p>
             <div class="tech-tags">
@@ -262,7 +294,7 @@
             <img src="Riset_Teknologi.jpeg" alt="Pelatihan & Workshop">
           </div>
           <div class="card-content">
-            <div class="card-badge">HIMPUNAN TEKNIK INFORMATIKA</div>
+            <div class="card-badge" data-badge="org">HIMPUNAN TEKNIK INFORMATIKA</div>
             <h3>ANGGOTA DEPARTMENT PENRISTEK (PENDIDIKAN RISET DAN TEKNOLOGI)</h3>
             <p>Wadah kolaborasi dan belajar bersama untuk berdiskusi, memecahkan masalah pemrograman, serta menyelesaikan tugas-tugas teknis yang rumit atau terkendala secara efektif</p>
             <div class="tech-tags">
@@ -273,14 +305,13 @@
           </div>
         </div>
 
-          <!-- Card 9: Project Web HRIS -->
+        <!-- Card 9: Project Web HRIS -->
         <div class="magang-card">
           <div class="card-media">
-            <!-- Ganti nama file gambar jika ada, misal: hris_web.jpeg -->
             <img src="Webhris.jpeg" alt="Web HRIS Project">
           </div>
           <div class="card-content">
-            <div class="card-badge highlight-badge">WEB DEVELOPMENT</div>
+            <div class="card-badge highlight-badge" data-badge="web">WEB DEVELOPMENT</div>
             <h3>PENGEMBANGAN SISTEM INFORMASI HRIS (HUMAN RESOURCE INFORMATION SYSTEM) BERBASIS WEB</h3>
             <p>Perancangan dan pembangunan aplikasi HRIS berbasis web untuk mengelola data karyawan, absensi, serta administrasi SDM secara terintegrasi dan efisien.</p>
             <div class="tech-tags">
@@ -289,24 +320,22 @@
               <span>PHP / Laravel</span>
               <span>MySQL</span>
             </div>
-            <!-- Link Repository GitHub Proyek / Akun GitHub -->
             <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
-              <a href="https://github.com/Farhan5090" target="_blank" class="cert-link" style="color: #24292f; font-weight: 600;">
-                <i class="fa-brands fa-github"></i> Lihat Repository / Profil GitHub
+              <a href="https://github.com/Farhan5090" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #24292f; font-weight: 600;">
+                <i class="fa-brands fa-github"></i> <span class="github-label">Lihat Repository / Profil GitHub</span>
               </a>
             </div>
           </div>
         </div>
 
-          <!-- Card 10: Project Web SiHelp IT Support -->
+        <!-- Card 10: Project Web SiHelp IT Support -->
         <div class="magang-card">
           <div class="card-media">
-            <!-- Ganti dengan nama file gambar screenshot SiHelp jika ada, misal: sihelp_preview.jpeg -->
             <img src="Sihelp.jpeg" alt="Web SiHelp IT Support">
           </div>
           <div class="card-content">
-            <div class="card-badge highlight-badge">IT SUPPORT & WEB SYSTEM</div>
-            <h3>PENGEMBANGAN WEBSITE SIHELP - SISTEM LAYANAN IT SUPPORT & TICKETING</h3>
+            <div class="card-badge highlight-badge" data-badge="it">IT SUPPORT &amp; WEB SYSTEM</div>
+            <h3>PENGEMBANGAN WEBSITE SIHELP - SISTEM LAYANAN IT SUPPORT &amp; TICKETING</h3>
             <p>Perancangan dan pembangunan platform Web SiHelp IT Support untuk mengelola pengajuan bantuan teknis (ticketing), pencatatan kendala perangkat/jaringan, serta pemantauan status penanganan kendala IT secara tersentralisasi dan efisien.</p>
             <div class="tech-tags">
               <span>IT Support</span>
@@ -314,10 +343,9 @@
               <span>Web Development</span>
               <span>Database Management</span>
             </div>
-            <!-- Link ke Repository GitHub / Akun GitHub -->
             <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
-              <a href="https://github.com/Farhan5090" target="_blank" class="cert-link" style="color: #24292f; font-weight: 600;">
-                <i class="fa-brands fa-github"></i> Lihat Repository / Profil GitHub
+              <a href="https://github.com/Farhan5090" target="_blank" rel="noopener noreferrer" class="cert-link" style="color: #24292f; font-weight: 600;">
+                <i class="fa-brands fa-github"></i> <span class="github-label">Lihat Repository / Profil GitHub</span>
               </a>
             </div>
           </div>
@@ -326,11 +354,11 @@
       </div>
     </section>
 
-    <!-- Section 3: Sertifikat & Lisensi (Tanpa Foto) -->
+    <!-- Section 3: Sertifikat & Lisensi -->
     <section id="certificates" class="certificates-section">
       <div class="section-title-box">
-        <h2><i class="fa-solid fa-certificate"></i> Sertifikat & Lisensi</h2>
-        <p>Berikut adalah bukti sertifikasi resmi, pelatihan, dan penghargaan profesional yang saya miliki.</p>
+        <h2><i class="fa-solid fa-certificate"></i> <span id="certsTitle">Sertifikat &amp; Lisensi</span></h2>
+        <p id="certsSubtitle">Berikut adalah bukti sertifikasi resmi, pelatihan, dan penghargaan profesional yang saya miliki.</p>
       </div>
 
       <div class="cert-grid">
@@ -338,19 +366,17 @@
         <!-- Sertifikat 1 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="cert">Sertifikat</span>
           </div>
           <div class="cert-content">
             <h3>Basic Safety Awareness</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Toyota Learning Center</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2024</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2024</p>
           </div>
           <div class="cert-actions">
-            <a href="Basic Safety Awareness.jpeg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Basic Safety Awareness.jpeg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
@@ -358,40 +384,35 @@
         <!-- Sertifikat 2 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="cert">Sertifikat</span>
           </div>
           <div class="cert-content">
             <h3>Carbon Neutral</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Toyota Learning Center</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2024</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2024</p>
           </div>
           <div class="cert-actions">
-            <a href="Carbon Neutral(1).jpeg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Carbon Neutral(1).jpeg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
 
-        
         <!-- Sertifikat 3 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat International</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="intl">Sertifikat International</span>
           </div>
           <div class="cert-content">
             <h3>Artificial Intelligence Technology and Applications</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Huawei ICT Academy</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2025</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2025</p>
           </div>
           <div class="cert-actions">
-            <a href="Huawei_ICT_Farhan_Fadhillah.jpeg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Huawei_ICT_Farhan_Fadhillah.jpeg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
@@ -399,19 +420,17 @@
         <!-- Sertifikat 4 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat Internship</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="intern">Sertifikat Internship</span>
           </div>
           <div class="cert-content">
             <h3>Internship Program Administrator Toyota Learning Center</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> PT TOYOTA MOTOR MANUFACTURING INDONESIA</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2025</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2025</p>
           </div>
           <div class="cert-actions">
-            <a href="Sertifikat_Intership_Toyota_Motor_Manufacturing_Indonesia.jpg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Sertifikat_Intership_Toyota_Motor_Manufacturing_Indonesia.jpg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
@@ -419,39 +438,35 @@
         <!-- Sertifikat 5 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Surat Keterangan</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="letter">Surat Keterangan</span>
           </div>
           <div class="cert-content">
             <h3>Techno Club</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Universitas Buana Perjuangan Karawang</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2024</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2024</p>
           </div>
           <div class="cert-actions">
-            <a href="TechnoClub.pdf" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="TechnoClub.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
 
-         <!-- Sertifikat 6 -->
+        <!-- Sertifikat 6 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Surat Pencatatan Ciptaan</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="ip">Surat Pencatatan Ciptaan</span>
           </div>
           <div class="cert-content">
-            <h3>Pengenalan AI dan Implementasi AI untuk anak SD</h3>
+            <h3 data-cert-title="haki">Pengenalan AI dan Implementasi AI untuk anak SD</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Republik Indonesia Kementrian Hukum</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2025</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2025</p>
           </div>
           <div class="cert-actions">
-            <a href="Hakifarhan.jpg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Hakifarhan.jpg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
@@ -459,19 +474,17 @@
         <!-- Sertifikat 7 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="cert">Sertifikat</span>
           </div>
           <div class="cert-content">
-            <h3>Analisis Data Excel</h3>
+            <h3 data-cert-title="excel">Analisis Data Excel</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Microsoft/Jobstreet</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2026</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2026</p>
           </div>
           <div class="cert-actions">
-            <a href="SertifikatAnalisisPowerBI.pdf" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="SertifikatAnalisisPowerBI.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
@@ -479,46 +492,38 @@
         <!-- Sertifikat 8 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat International</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="intl">Sertifikat International</span>
           </div>
           <div class="cert-content">
-            <h3>Intro To Machine Learning </h3>
+            <h3>Intro To Machine Learning</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Kaggle</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2025</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2025</p>
           </div>
           <div class="cert-actions">
-            <a href="Intro.jpg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Intro.jpg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
 
-        
         <!-- Sertifikat 9 -->
         <div class="cert-card-clean">
           <div class="cert-card-header">
-            <div class="cert-icon">
-              <i class="fa-solid fa-award"></i>
-            </div>
-            <span class="cert-badge">Sertifikat International</span>
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <span class="cert-badge" data-cert-type="intl">Sertifikat International</span>
           </div>
           <div class="cert-content">
-            <h3>Intermediate Machine Learning </h3>
+            <h3>Intermediate Machine Learning</h3>
             <p class="cert-issuer"><i class="fa-solid fa-building"></i> Kaggle</p>
-            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> Diterbitkan: 2025</p>
+            <p class="cert-date"><i class="fa-regular fa-calendar-days"></i> <span class="issued-prefix">Diterbitkan:</span> 2025</p>
           </div>
           <div class="cert-actions">
-            <a href="Intermediate.jpg" target="_blank" class="btn-cert-view">
-              <i class="fa-solid fa-file-pdf"></i> Lihat PDF / Bukti
+            <a href="Intermediate.jpg" target="_blank" rel="noopener noreferrer" class="btn-cert-view">
+              <i class="fa-solid fa-file-pdf"></i> <span class="btn-cert-text">Lihat PDF / Bukti</span>
             </a>
           </div>
         </div>
-
-
-
 
       </div>
     </section>
@@ -526,17 +531,238 @@
     <!-- Section 4: Kontak -->
     <section id="contact" class="contact-section">
       <div class="contact-box">
-        <h3>Mari Berkolaborasi!</h3>
-        <p>Punya proyek menarik atau peluang kerja sama? Kontak saya langsung!</p>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=farhanfarhan6513@gmail.com" target="_blank" class="btn-primary-blue"><i class="fa-solid fa-envelope"></i> Kirim Email Sekarang</a>
+        <h3 id="contactTitle">Mari Berkolaborasi!</h3>
+        <p id="contactDesc">Punya proyek menarik atau peluang kerja sama? Kontak saya langsung!</p>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=farhanfarhan6513@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-primary-blue">
+          <i class="fa-solid fa-envelope"></i> <span id="btnEmailNow">Kirim Email Sekarang</span>
+        </a>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <p>&copy; 2026 Farhan Fadhillah &bull; Portofolio System Style MagangHub</p>
+    <p id="footerText">&copy; 2026 Farhan Fadhillah &bull; Portofolio System Style MagangHub</p>
   </footer>
 
-</body>
-</html>
+  <script>
+    const translations = {
+      id: {
+        pageTitle: "Portofolio - Farhan Fadhillah",
+        announcement: '<i class="fa-solid fa-bullhorn"></i> Portofolio Digital Resmi &bull; Data Analyst &amp; Machine Learning Practitioner',
+        logoMain: "Portofolio",
+        navAbout: "Profil & Pendidikan",
+        navProjects: "Proyek & Pengalaman",
+        navCerts: "Sertifikat",
+        navContact: "Kontak",
+        tabProjects: "Riwayat Proyek & Kegiatan",
+        tabCerts: "Sertifikat & Lisensi",
+        heroLocation: "Karawang, Jawa Barat, Indonesia",
+        btnContactHero: "Hubungi Saya",
+        aboutTitle: "Profil Ringkas",
+        bioText: "Saya Farhan Fadhillah seorang lulusan Teknik Informatika dari Universitas Buana Perjuangan Karawang dengan fokus pada analisis data, pemodelan Machine Learning, dan Computer Vision. Portofolio web ini merangkum perjalanan akademik, keterlibatan aktif dalam komunitas belajar (Techno Club), pengalaman operasional & administrasi di PT Toyota Motor Manufacturing Indonesia, serta berbagai riset berbasis data yang telah saya selesaikan—seperti analisis beban kerja, visualisasi interaktif Power BI, hingga deteksi objek berbasis Deep Learning.",
+        eduTitle: "Riwayat Pendidikan",
+        edu1Level: "S1 / Lulusan Sarjana",
+        edu1School: "Universitas Buana Perjuangan Karawang",
+        edu1Major: "Teknik Informatika / Ilmu Komputer",
+        edu1Gpa: 'IPK: <strong>3.70 / 4.00</strong>',
+        edu2Level: "Sekolah Menengah Kejuruan",
+        edu2School: "SMK Nahdlatul Ulama Attarbiyyah",
+        edu2Major: "Teknik Komputer Jaringan / Kejuruan",
+        projectsTitle: "Proyek & Pengalaman Kegiatan",
+        projectsCount: "(10 item)",
+        projectsSubtitle: "Berikut adalah daftar proyek, penelitian, dan pengalaman kerja yang pernah saya selesaikan.",
+        badges: {
+          internship: "PENGALAMAN MAGANG",
+          ml: "PENELITIAN MACHINE LEARNING",
+          powerbi: "PENELITIAN POWER BI",
+          cv: "PENELITIAN COMPUTER VISION DAN DEEP LEARNING",
+          org: "HIMPUNAN TEKNIK INFORMATIKA",
+          web: "WEB DEVELOPMENT",
+          it: "IT SUPPORT & WEB SYSTEM"
+        },
+        projects: [
+          {
+            title: "PELATIHAN DAN PENGEMBANGAN DASHBOARD ANALISIS DATA DI PT TOYOTA MOTOR MANUFACTURING INDONESIA",
+            desc: "Mengolah dan memvisualisasikan data operasional menjadi dashboard interaktif untuk membantu pengambilan keputusan berbasis data secara efisien."
+          },
+          {
+            title: "PELATIHAN CARBON NEUTRAL Di PT TOYOTA MOTOR MANUFACTURING INDONESIA",
+            desc: "Pemahaman mengenai konsep netralitas karbon, pengurangan emisi gas rumah kaca, serta penerapan prinsip keberlanjutan lingkungan pada operasional industri modern."
+          },
+          {
+            title: "PROGRAM ADMINISTRATOR DI PT TOYOTA MOTOR MANUFACTURING INDONESIA",
+            desc: "Mengelola administrasi pencatatan training carbon neutral di Toyota Learning Center, dokumentasi alur kerja operasional, memastikan kelancaran alur Training Carbon Neutral, serta visualisasi data training menggunakan power bi."
+          },
+          {
+            title: "PREDIKSI KELELAHAN KERJA/BURNOUT MENGGUNAKAN RANDOM FOREST",
+            desc: "Prediksi Kelelahan Kerja Menggunakan Random Forest Berdasarkan Beban Kerja, Kelelahan, Jabatan"
+          },
+          {
+            title: "VISUALISASI ANGKA KEMATIAN COVID 19 MENGGUNAKAN POWER BI",
+            desc: "Visualisasi Data Covid 19 berdasarkan kasus baru oleh tanggal, kasus baru dan kematian baru oleh tahun, serta pemetaan wilayah yang terkena covid 19"
+          },
+          {
+            title: "DETEKSI PENGGUNAAN HANDPHONE PADA PEJALAN KAKI MENGGUNAKAN FASTER R-CNN",
+            desc: "Membangun Sistem Deteksi Penggunaan Handphone Pada Pejalan Kaki Menggunakan Faster R-CNN Guna Untuk Keselamatan Pejalan Kaki Supaya Tidak Terdistraksi Handphone Saat Berjalan"
+          },
+          {
+            title: "SIMULASI MACHINE LEARNING PREDIKSI HARGA MINYAK DAN GPR",
+            desc: "Pemodelan Random Forest untuk memprediksi fluktuasi harga minyak dunia berdasarkan analisis Geopolitical Risk Index (GPR) dan simulasi ketegangan antar negara"
+          },
+          {
+            title: "ANGGOTA DEPARTMENT PENRISTEK (PENDIDIKAN RISET DAN TEKNOLOGI)",
+            desc: "Wadah kolaborasi dan belajar bersama untuk berdiskusi, memecahkan masalah pemrograman, serta menyelesaikan tugas-tugas teknis yang rumit atau terkendala secara efektif"
+          },
+          {
+            title: "PENGEMBANGAN SISTEM INFORMASI HRIS (HUMAN RESOURCE INFORMATION SYSTEM) BERBASIS WEB",
+            desc: "Perancangan dan pembangunan aplikasi HRIS berbasis web untuk mengelola data karyawan, absensi, serta administrasi SDM secara terintegrasi dan efisien."
+          },
+          {
+            title: "PENGEMBANGAN WEBSITE SIHELP - SISTEM LAYANAN IT SUPPORT & TICKETING",
+            desc: "Perancangan dan pembangunan platform Web SiHelp IT Support untuk mengelola pengajuan bantuan teknis (ticketing), pencatatan kendala perangkat/jaringan, serta pemantauan status penanganan kendala IT secara tersentralisasi dan efisien."
+          }
+        ],
+        githubLabel: "Lihat Repository / Profil GitHub",
+        certsTitle: "Sertifikat & Lisensi",
+        certsSubtitle: "Berikut adalah bukti sertifikasi resmi, pelatihan, dan penghargaan profesional yang saya miliki.",
+        certTypes: {
+          cert: "Sertifikat",
+          intl: "Sertifikat International",
+          intern: "Sertifikat Internship",
+          letter: "Surat Keterangan",
+          ip: "Surat Pencatatan Ciptaan"
+        },
+        certTitles: {
+          haki: "Pengenalan AI dan Implementasi AI untuk anak SD",
+          excel: "Analisis Data Excel"
+        },
+        issuedPrefix: "Diterbitkan:",
+        btnCertText: "Lihat PDF / Bukti",
+        contactTitle: "Mari Berkolaborasi!",
+        contactDesc: "Punya proyek menarik atau peluang kerja sama? Kontak saya langsung!",
+        btnEmailNow: "Kirim Email Sekarang",
+        footerText: "&copy; 2026 Farhan Fadhillah &bull; Portofolio System Style MagangHub"
+      },
+      ja: {
+        pageTitle: "ポートフォリオ - Farhan Fadhillah",
+        announcement: '<i class="fa-solid fa-bullhorn"></i> 公式デジタルポートフォリオ &bull; データアナリスト・機械学習プラクティショナー',
+        logoMain: "ポートフォリオ",
+        navAbout: "プロフィール・学歴",
+        navProjects: "プロジェクト・経歴",
+        navCerts: "資格・認定",
+        navContact: "お問い合わせ",
+        tabProjects: "プロジェクト・活動履歴",
+        tabCerts: "資格・ライセンス",
+        heroLocation: "インドネシア 西ジャワ州 カラワン",
+        btnContactHero: "お問い合わせ",
+        aboutTitle: "プロフィール概要",
+        bioText: "ブアナ・ペルジュアンガン・カラワン大学（UBP Karawang）情報工学科を卒業したファルハン・ファディラです。データ分析、機械学習モデリング、コンピュータビジョンを専門としています。本ポートフォリオでは、学業や学習コミュニティ（Techno Club）での活動、PT Toyota Motor Manufacturing Indonesiaでの業務・事務経験に加え、業務負荷分析、Power BIによるインタラクティブな可視化、深層学習を用いた物体検出などのデータ活用研究をまとめています。",
+        eduTitle: "学歴",
+        edu1Level: "学士課程（S1）",
+        edu1School: "ブアナ・ペルジュアンガン・カラワン大学",
+        edu1Major: "情報工学 / コンピュータサイエンス",
+        edu1Gpa: 'GPA：<strong>3.70 / 4.00</strong>',
+        edu2Level: "中等職業教育（SMK）",
+        edu2School: "SMK ナフドラトゥル・ウラマ・アッタルビヤ",
+        edu2Major: "コンピュータネットワーク工学 / 職業科",
+        projectsTitle: "プロジェクト・活動実績",
+        projectsCount: "（10件）",
+        projectsSubtitle: "これまでに取り組んだプロジェクト、研究、実務経験の一覧です。",
+        badges: {
+          internship: "インターンシップ経験",
+          ml: "機械学習研究",
+          powerbi: "Power BI 研究",
+          cv: "コンピュータビジョン・深層学習研究",
+          org: "情報工学会・組織活動",
+          web: "Web開発",
+          it: "ITサポート・Webシステム"
+        },
+        projects: [
+          {
+            title: "PT TOYOTA MOTOR MANUFACTURING INDONESIAにおけるデータ分析ダッシュボード研修・開発",
+            desc: "業務データを加工・可視化してインタラクティブなダッシュボードを作成し、データに基づく効率的な意思決定を支援しました。"
+          },
+          {
+            title: "PT TOYOTA MOTOR MANUFACTURING INDONESIAにおけるカーボンニュートラル研修",
+            desc: "カーボンニュートラルの概念や温室効果ガス削減、現代の製造業における環境サステナビリティの考え方について学びました。"
+          },
+          {
+            title: "PT TOYOTA MOTOR MANUFACTURING INDONESIAにおけるプログラム管理者",
+            desc: "Toyota Learning Centerでのカーボンニュートラル研修の記録管理や業務フローの文書化、研修の円滑な運営、Power BIを用いた研修データの可視化を担当しました。"
+          },
+          {
+            title: "ランダムフォレストを用いた労働疲労・バーンアウト予測",
+            desc: "業務負荷、疲労度、役職をもとにランダムフォレストで労働疲労・バーンアウトを予測する研究です。"
+          },
+          {
+            title: "Power BIを用いたCOVID-19死亡者数の可視化",
+            desc: "日付別新規感染者数、年別新規感染者・死亡者数、および感染地域マップをPower BIで可視化しました。"
+          },
+          {
+            title: "Faster R-CNNを用いた歩行者のスマートフォン利用検知",
+            desc: "歩行中のスマホ操作による安全リスクを防ぐため、Faster R-CNNを用いて歩行者のスマートフォン利用を検知するシステムを構築しました。"
+          },
+          {
+            title: "原油価格および地政学リスク指数（GPR）の機械学習シミュレーション",
+            desc: "地政学リスク指数（GPR）や国家間緊張のシミュレーションをもとに、ランダムフォレストで原油価格変動を予測するモデルを作成しました。"
+          },
+          {
+            title: "PENRISTEK（教育・研究・技術）部門メンバー",
+            desc: "プログラミング課題の議論や技術的な難題を協力して解決するための学習・研究コミュニティとして活動しました。"
+          },
+          {
+            title: "WebベースHRIS（人事情報システム）の開発",
+            desc: "従業員データ、勤怠、人事業務を一元管理し効率化するためのWebアプリケーションを設計・開発しました。"
+          },
+          {
+            title: "ITサポート＆チケット管理Webシステム「SiHelp」の開発",
+            desc: "技術支援依頼（チケット）の受付、機器・ネットワーク障害の記録、対応状況の追跡を一元化・効率化するWebシステムを構築しました。"
+          }
+        ],
+        githubLabel: "GitHubリポジトリ・プロフィールを見る",
+        certsTitle: "資格・ライセンス",
+        certsSubtitle: "取得した公式認定、研修修了証、知的財産・実績の証明一覧です。",
+        certTypes: {
+          cert: "認定証",
+          intl: "国際認定証",
+          intern: "インターン修了証",
+          letter: "活動証明書",
+          ip: "著作物登録証"
+        },
+        certTitles: {
+          haki: "小学生向けAI入門およびAI実装",
+          excel: "Excelデータ分析"
+        },
+        issuedPrefix: "発行年：",
+        btnCertText: "証明書・資料を見る",
+        contactTitle: "一緒にプロジェクトを進めませんか？",
+        contactDesc: "興味深いプロジェクトや協業・採用のご相談があれば、ぜひ直接ご連絡ください！",
+        btnEmailNow: "今すぐメールを送る",
+        footerText: "&copy; 2026 Farhan Fadhillah &bull; Portofolio System Style MagangHub"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = translations[lang] || translations.id;
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      document.getElementById("announcementText").innerHTML = t.announcement;
+      document.getElementById("logoMain").textContent = t.logoMain;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.getElementById("heroLocation").textContent = t.heroLocation;
+      document.getElementById("btnContactHero").textContent = t.btnContactHero;
+      document.getElementById("aboutTitle").textContent = t.aboutTitle;
+      document.getElementById("bioText").textContent = t.bioText;
+      document.getElementById("eduTitle").textContent = t.eduTitle;
+
+      document.getElementById("edu1Level").textContent = t.edu1Level;
+      document.getElementById("edu1School").textContent = t.edu1School;
+      document.getElementById("edu1Major").textContent = t.edu1Major;
+      document.getElementById("edu1Gpa").innerHTML = t.edu1Gpa;
